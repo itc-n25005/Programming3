@@ -1,27 +1,24 @@
 import random
 
-def number_guessing_game():
-  # 1から100までのランダムな整数を生成 [0.6.1]
-  answer = random.randint(1, 10)
-  tries = 0
+score = 5
+while True:
+    r = random.randint(1,10)
+    for i in range(1,11):
+        guess = int(input("数字を入力してください:"))
+        if guess == 0:
+            break
+        if guess < r:
+            print("もっと大きいです")
+            score -= 1
+        if guess > r:
+            print("もっと小さいです")
+            score -= 1
+        if guess == r:
+            print("正解です!")
+            score += 10
+            break
+    if guess == 0:
+        break
 
-  print("=== 数当てゲームを始めます ===")
-  print("1から10までの数字を当ててください")
-
-  while True:
-    answer = random.randint(1, 10)
-      for i in range(1, 11):
-          if guess == 0:
-              break
-          if guess < answer:
-              print("もっと大きいです\n")
-          elif guess > answer:
-              print("もっと小さいです\n")
-          else:
-              print(f"正解です！ 答えは {answer} でした。")
-              print(f"試行回数は {tries} 回でした。")
-    except ValueError:
-          print("半角の整数を入力してください。\n")
-
-if __name__ == "__main__":
-  number_guessing_game()
+print(f"結果: {score}点")
+print("終了")
